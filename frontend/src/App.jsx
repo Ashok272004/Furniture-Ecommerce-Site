@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import { BrowserRouter, Link, Route, Routes, useLocation } from "react-router-dom";
 import { CartProvider } from "./context/CartContext.jsx";
 import HomePage from "./pages/HomePage.jsx";
 import CheckoutPage from "./pages/CheckoutPage.jsx";
@@ -47,7 +47,7 @@ function ScrollToDestination() {
 function App() {
   return (
     <ThemeProvider>
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <AuthProvider>
           <CartProvider>
             <ScrollToDestination />
@@ -75,7 +75,7 @@ function App() {
               element={
                 <main className="not-found">
                   <h1>Page not available</h1>
-                  <a href="/">Return to Home Page</a>
+                  <Link to="/">Return to Home Page</Link>
                 </main>
               }
             />
